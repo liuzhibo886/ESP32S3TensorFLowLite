@@ -1,0 +1,18 @@
+#version: "3.8"
+# tensorflow-20260305 是官方镜像，只是安装了依赖
+services:
+  ci-lzb-tensorflow:
+    image: registry.cn-guangzhou.aliyuncs.com/liuzhibo/pub-lzb:tensorflow-20260305
+    restart: on-failure
+    container_name: ci-lzb-tensorflow
+    command: bash -c "rm -rf /home/data/* && python train.py && exit;"
+    environment:
+      - TZ=Asia/Shanghai
+      - LANG=zh_CN.UTF-8
+    mem_limit: 8G
+    volumes: 
+      - /home/tensorflow/wake:/home/wake
+      - /home/tensorflow/noise:/home/noise
+      - /home/tensorflow/data:/home/data
+      - ./train.py:/workspace/train.py
+
